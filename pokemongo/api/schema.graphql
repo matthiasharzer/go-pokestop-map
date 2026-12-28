@@ -1,0 +1,127 @@
+# Inferred GraphQL Schema for PgoGameMapObjectsByS2CellsProvider_mapObjectsByS2Cells_Query
+
+type Query {
+  realityChannelMapObjectsByS2Cells(
+    input: RealityChannelMapObjectsByS2CellsInput!
+  ): RealityChannelMapObjectsByS2CellsResponse
+}
+
+enum MapObjectType {
+	EVENT
+	PGO_GYM
+	PGO_POWERSPOT
+	PGO_POKESTOP
+	PGO_ROUTE
+}
+
+input RealityChannelMapObjectsByS2CellsInput {
+	realityChannelId: ID
+	s2CellLevel: Int!
+	sourcesByS2Cells: [SourcesByS2CellInput!]!
+}
+
+input SourcesByS2CellInput {
+	s2CellId: String!
+	sources: [MapObjectSourceInput!]!
+}
+
+input MapObjectSourceInput {
+	name: String!
+	dropTypes: [MapObjectType!]!
+}
+
+type RealityChannelMapObjectsByS2CellsResponse {
+  mapObjectsByS2CellsAndTypes: [MapObjectsByS2CellAndTypes!]
+}
+
+type MapObjectsByS2CellAndTypes {
+  s2CellId: String!
+  mapObjectsByType: [MapObjectsByType!]
+}
+
+type MapObjectsByType {
+  type: String
+  mapObjects: [MapObject!]
+}
+
+type MapObject {
+  id: ID!
+  mapObjectType: MapObjectType
+  score: Float
+  event: MapObjectEvent
+  pgoGym: PgoGym
+  pgoPowerspot: PgoPowerspot
+  pgoPokestop: PgoPokestop
+  pgoRoute: PgoRoute
+}
+
+type Location {
+  latitude: Float!
+  longitude: Float!
+}
+
+type MapObjectEvent {
+  id: ID!
+  location: String
+  mapObjectLocation: Location
+  rsvpStatus: String
+  eventTime: String
+  eventEndTime: String
+  badgeGrants: [String!]
+  campfireLiveEvent: CampfireLiveEvent
+}
+
+type CampfireLiveEvent {
+  id: ID!
+  eventType: String
+}
+
+type PgoGym {
+  location: Location
+  team: String
+  isMegaEnhancedEligible: Boolean
+  raid: PgoRaid
+	name: String
+}
+
+type PgoRaid {
+  bossName: String
+  rating: Int
+  bossImageUrl: String
+  eggImageUrl: String
+  startTime: String
+  hatchTime: String
+  endTime: String
+}
+
+type PgoPowerspot {
+  location: Location
+  maxBattle: PgoMaxBattle
+  overrideMaxBattle: PgoMaxBattle
+  overrideBattleStartMinutes: Int
+  overrideBattleEndMinutes: Int
+	name: String
+}
+
+type PgoMaxBattle {
+  bossName: String
+  rating: Int
+  bossImageUrl: String
+  openTime: String
+}
+
+type PgoPokestop {
+  location: Location
+  name: String
+}
+
+type PgoRoute {
+  id: ID!
+  startPoi: PgoPoi
+  endPoi: PgoPoi
+}
+
+type PgoPoi {
+  fortId: String
+  location: Location
+}
