@@ -15,7 +15,7 @@ enum MapObjectType {
 }
 
 input RealityChannelMapObjectsByS2CellsInput {
-	realityChannelId: ID
+	realityChannelId: String!
 	s2CellLevel: Int!
 	sourcesByS2Cells: [SourcesByS2CellInput!]!
 }
@@ -86,7 +86,7 @@ type PgoGym {
 
 type PgoRaid {
   bossName: String
-  rating: Int
+  rating: String
   bossImageUrl: String
   eggImageUrl: String
   startTime: String
@@ -105,7 +105,7 @@ type PgoPowerspot {
 
 type PgoMaxBattle {
   bossName: String
-  rating: Int
+  rating: String
   bossImageUrl: String
   openTime: String
 }

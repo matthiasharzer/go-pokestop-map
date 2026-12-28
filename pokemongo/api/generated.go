@@ -299,7 +299,7 @@ func (v *PgoGymLocation) __premarshalJSON() (*__premarshalPgoGymLocation, error)
 // PgoMaxBattle includes the requested fields of the GraphQL type PgoMaxBattle.
 type PgoMaxBattle struct {
 	BossName     *string `json:"bossName"`
-	Rating       *int    `json:"rating"`
+	Rating       *string `json:"rating"`
 	BossImageUrl *string `json:"bossImageUrl"`
 }
 
@@ -307,7 +307,7 @@ type PgoMaxBattle struct {
 func (v *PgoMaxBattle) GetBossName() *string { return v.BossName }
 
 // GetRating returns PgoMaxBattle.Rating, and is useful for accessing the field via an interface.
-func (v *PgoMaxBattle) GetRating() *int { return v.Rating }
+func (v *PgoMaxBattle) GetRating() *string { return v.Rating }
 
 // GetBossImageUrl returns PgoMaxBattle.BossImageUrl, and is useful for accessing the field via an interface.
 func (v *PgoMaxBattle) GetBossImageUrl() *string { return v.BossImageUrl }
@@ -315,7 +315,7 @@ func (v *PgoMaxBattle) GetBossImageUrl() *string { return v.BossImageUrl }
 // PgoOverrideMaxBattle includes the requested fields of the GraphQL type PgoMaxBattle.
 type PgoOverrideMaxBattle struct {
 	BossName     *string `json:"bossName"`
-	Rating       *int    `json:"rating"`
+	Rating       *string `json:"rating"`
 	OpenTime     *string `json:"openTime"`
 	BossImageUrl *string `json:"bossImageUrl"`
 }
@@ -324,7 +324,7 @@ type PgoOverrideMaxBattle struct {
 func (v *PgoOverrideMaxBattle) GetBossName() *string { return v.BossName }
 
 // GetRating returns PgoOverrideMaxBattle.Rating, and is useful for accessing the field via an interface.
-func (v *PgoOverrideMaxBattle) GetRating() *int { return v.Rating }
+func (v *PgoOverrideMaxBattle) GetRating() *string { return v.Rating }
 
 // GetOpenTime returns PgoOverrideMaxBattle.OpenTime, and is useful for accessing the field via an interface.
 func (v *PgoOverrideMaxBattle) GetOpenTime() *string { return v.OpenTime }
@@ -491,7 +491,7 @@ func (v *PgoPowerspotLocation) __premarshalJSON() (*__premarshalPgoPowerspotLoca
 // PgoRaid includes the requested fields of the GraphQL type PgoRaid.
 type PgoRaid struct {
 	BossName     *string `json:"bossName"`
-	Rating       *int    `json:"rating"`
+	Rating       *string `json:"rating"`
 	BossImageUrl *string `json:"bossImageUrl"`
 	EggImageUrl  *string `json:"eggImageUrl"`
 	StartTime    *string `json:"startTime"`
@@ -503,7 +503,7 @@ type PgoRaid struct {
 func (v *PgoRaid) GetBossName() *string { return v.BossName }
 
 // GetRating returns PgoRaid.Rating, and is useful for accessing the field via an interface.
-func (v *PgoRaid) GetRating() *int { return v.Rating }
+func (v *PgoRaid) GetRating() *string { return v.Rating }
 
 // GetBossImageUrl returns PgoRaid.BossImageUrl, and is useful for accessing the field via an interface.
 func (v *PgoRaid) GetBossImageUrl() *string { return v.BossImageUrl }
@@ -673,13 +673,13 @@ func (v *PgoRoutePoiLocation) __premarshalJSON() (*__premarshalPgoRoutePoiLocati
 }
 
 type RealityChannelMapObjectsByS2CellsInput struct {
-	RealityChannelId *string                `json:"realityChannelId"`
+	RealityChannelId string                 `json:"realityChannelId"`
 	S2CellLevel      int                    `json:"s2CellLevel"`
 	SourcesByS2Cells []SourcesByS2CellInput `json:"sourcesByS2Cells"`
 }
 
 // GetRealityChannelId returns RealityChannelMapObjectsByS2CellsInput.RealityChannelId, and is useful for accessing the field via an interface.
-func (v *RealityChannelMapObjectsByS2CellsInput) GetRealityChannelId() *string {
+func (v *RealityChannelMapObjectsByS2CellsInput) GetRealityChannelId() string {
 	return v.RealityChannelId
 }
 

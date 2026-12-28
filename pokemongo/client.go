@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"strconv"
 
 	"github.com/Khan/genqlient/graphql"
 	"github.com/golang/geo/s2"
@@ -93,7 +94,7 @@ func (c *Client) buildInput(cells []s2.CellID, mapObjectTypes []api.MapObjectTyp
 
 	for i, cell := range cells {
 		sourcesByCells[i] = api.SourcesByS2CellInput{
-			S2CellId: cell.ToToken(),
+			S2CellId: strconv.FormatUint(uint64(cell), 10),
 			Sources: []api.MapObjectSourceInput{
 				source,
 			},
@@ -106,12 +107,21 @@ func (c *Client) buildInput(cells []s2.CellID, mapObjectTypes []api.MapObjectTyp
 	}
 }
 
-func (c *Client) FindWayspots(cells []s2.CellID, level int) ([]MapObject, error) {
+func (c *Client) FindWayspots(cells []s2.CellID) ([]MapObject, error) {
+	if len(cells) == 0 {
+		return nil, fmt.Errorf("no cells provided")
+	}
+	var cellLevel = cells[0].Level()
+	for _, cell := range cells {
+		if cell.Level() != cellLevel {
+			return nil, fmt.Errorf("all cells must be at the same level, got levels %d and %d", cellLevel, cell.Level())
+		}
+	}
 	inputs := c.buildInput(cells, []api.MapObjectType{
 		api.MapObjectTypePgoPokestop,
 		api.MapObjectTypePgoGym,
 		api.MapObjectTypePgoPowerspot,
-	}, level)
+	}, cellLevel)
 
 	response, err := api.GetMapObjects(c.ctx, *c.graphqlClient, inputs)
 	if err != nil {
