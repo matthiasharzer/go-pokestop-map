@@ -1,4 +1,4 @@
-module github.com/username/template
+module github.com/matthiasharzer/go-pokestop-map
 
 go 1.27.3
 

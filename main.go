@@ -4,14 +4,14 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/username/template/cmd/version"
+	"github.com/matthiasharzer/go-pokestop-map/cmd/version"
 
 	_ "github.com/matthiasharzer/service-kit/logging"
 	"github.com/spf13/cobra"
 )
 
 var rootCommand = &cobra.Command{
-	Use: "<tool-name>",
+	Use: "go-pokestop-map",
 	RunE: func(cmd *cobra.Command, _ []string) error {
 		return cmd.Help()
 	},
