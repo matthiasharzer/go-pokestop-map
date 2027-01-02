@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/matthiasharzer/go-pokestop-map/cmd/show"
 	"github.com/matthiasharzer/go-pokestop-map/cmd/version"
 
 	_ "github.com/matthiasharzer/service-kit/logging"
@@ -19,6 +20,7 @@ var rootCommand = &cobra.Command{
 
 func init() {
 	rootCommand.AddCommand(version.Command)
+	rootCommand.AddCommand(show.Command)
 }
 
 func main() {

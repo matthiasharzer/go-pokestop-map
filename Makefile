@@ -20,9 +20,12 @@ analyze:
 test:
 	@go test -failfast -cover ./...
 
+generate-graphql:
+	@cd pokemongo/api && go tool genqlient
 
 .PHONY: clean \
 				build \
 				qa \
 				analyze \
-				test
+				test \
+				generate-graphql

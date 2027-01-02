@@ -1,0 +1,108 @@
+query GetMapObjects(
+	$input: RealityChannelMapObjectsByS2CellsInput!
+) {
+	# @genqlient(typename: "MapObjectsResponse")
+	realityChannelMapObjectsByS2Cells(input: $input) {
+		# @genqlient(typename: "S2CellObjects")
+		mapObjectsByS2CellsAndTypes {
+			s2CellId
+			# @genqlient(typename: "TypedMapObjects")
+			mapObjectsByType {
+				type
+				# @genqlient(typename: "MapObject")
+				mapObjects {
+					id
+					mapObjectType
+					score
+					# @genqlient(typename: "MapObjectEvent")
+					event {
+						id
+						location
+						mapObjectLocation {
+							...LatLng
+						}
+						rsvpStatus
+						eventTime
+						eventEndTime
+						badgeGrants
+						# @genqlient(typename: "CampfireLiveEvent")
+						campfireLiveEvent {
+							id
+							eventType
+						}
+					}
+					# @genqlient(typename: "PgoGym")
+					pgoGym {
+						name
+						team
+						isMegaEnhancedEligible
+						location {
+							...LatLng
+						}
+						# @genqlient(typename: "PgoRaid")
+						raid {
+							bossName
+							rating
+							bossImageUrl
+							eggImageUrl
+							startTime
+							hatchTime
+							endTime
+						}
+					}
+					# @genqlient(typename: "PgoPowerspot")
+					pgoPowerspot {
+						name
+						location {
+							...LatLng
+						}
+						# @genqlient(typename: "PgoMaxBattle")
+						maxBattle {
+							bossName
+							rating
+							bossImageUrl
+						}
+						# @genqlient(typename: "PgoOverrideMaxBattle")
+						overrideMaxBattle {
+							bossName
+							rating
+							openTime
+							bossImageUrl
+						}
+						overrideBattleStartMinutes
+						overrideBattleEndMinutes
+					}
+					# @genqlient(typename: "PgoPokestop")
+					pgoPokestop {
+						name
+						location {
+							...LatLng
+						}
+					}
+					# @genqlient(typename: "PgoRoute")
+					pgoRoute {
+						id
+						# @genqlient(typename: "PgoRoutePoi")
+						startPoi {
+							fortId
+							location {
+								...LatLng
+							}
+						}
+						# @genqlient(typename: "PgoRouteEndPoi")
+						endPoi {
+							location {
+								...LatLng
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+fragment LatLng on Location {
+	latitude
+	longitude
+}
